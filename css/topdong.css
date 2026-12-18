@@ -194,3 +194,21 @@ footer{background:#0E0D1C}
 .ring-c>.world{margin-top:22px}
 .epi h2 .ln{display:block}
 .epi .photo img{filter:grayscale(.3) brightness(.55) saturate(.8)}
+
+/* 2026-12-18 검수 보강: 교회별 제목 글꼴(고운바탕), 모바일 최소 12px, 맺음 장 여백 */
+/* 2차 검수(2026-12-18): 같은 당진·감리교인 당진감리교회(Gowun Batang)와 겹치지 않게 조선일보명조로 변경 */
+@font-face{font-family:"ChosunMyungjo";font-weight:100 900;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/Chosunilbo_myungjo.woff) format("woff")}
+:root{--serif:"ChosunMyungjo","Noto Serif KR",serif}
+.hero h1,.h2,.epi h2{font-weight:400;letter-spacing:-.035em}
+.spire figcaption{font-size:12px}
+.mt-bar span{font-size:12px}
+.epi .pcap{font-size:12px}
+.epi{min-height:78svh;padding:140px 0 clamp(70px,10vh,110px)}
+.epi .photo img{filter:grayscale(.3) brightness(.62) saturate(.85)}
+@media (max-width:760px){
+  .hero .kicker{font-size:12px;letter-spacing:.04em}
+  .spire figcaption{font-size:12px}
+  .epi{min-height:0;padding:150px 0 84px}
+  .epi .pcap{top:auto;bottom:14px;right:var(--gut);left:var(--gut);text-align:right}
+}
+/* 2차: 얼굴이 작은 교회 앨범 사진으로 바꿔 폭 제한(760px) 해제 */
