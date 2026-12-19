@@ -83,13 +83,13 @@
     b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
 
-  /* countdown to 2031-04-06 (KST), 탑동교회 설립 50주년 */
+  /* 2031-04-06 설립 50주년 주일까지: 한국 시간 자정 기준 날짜 차이 */
   const dd = $('#dday');
   if (dd) {
-    const target = new Date('2031-04-06T00:00:00+09:00').getTime();
-    const days = Math.ceil((target - Date.now()) / 86400000);
-    dd.firstChild.nodeValue = days > 0 ? days : (days === 0 ? 'D-Day' : '50');
-    const lbl = $('#ddayLbl'); if (days <= 0 && lbl) lbl.textContent = '설립 50주년을 맞았습니다';
+    const k = new Date(Date.now() + 9 * 3600e3);
+    const today0 = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate());
+    const days = Math.round((Date.UTC(2031, 3, 6) - today0) / 864e5);
+    dd.textContent = days > 0 ? days.toLocaleString('ko-KR') : '0';
   }
 
   /* 표어의 탑 */
